@@ -7,7 +7,7 @@
 ```text
 my_llm_service/
 ├── api/
-│   └── routes.py          # HTTP-эндпоинт POST /chat и валидация входных данных
+│   └── routes.py          # Веб-интерфейс (GET /) и HTTP-эндпоинт POST /chat с валидацией
 ├── services/
 │   └── chat_service.py    # Бизнес-логика pipeline: кеш -> промпт -> LLM -> пост-обработка -> fallback
 ├── llm/
@@ -46,11 +46,10 @@ my_llm_service/
    ```
    Сервер запустится по адресу `http://127.0.0.1:5000`.
 
-4. **Пример отправки запроса (`POST /chat` в PowerShell):**
-   ```powershell
-   \$url = "http://127.0.0"
-   \$body = @{ message = "Объясни в двух предложениях, что такое Docker" } | ConvertTo-Json
-   Invoke-RestMethod -Uri \$url -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes(\$body))
+4. **Работа с сервисом:**
+   * **Через браузер (веб-интерфейс):** откройте `http://127.0.0.1:5000` — доступны поле ввода, счётчик символов, кнопки быстрых пресетов и индикаторы статуса (`200 OK · YandexGPT`, `Cache HIT`, `HTTP 400`, `HTTP 503`).
+   * **Через API (`POST /chat` в PowerShell):**
+
    ```
 
 ## Применённые промпты при разработке с ИИ-ассистентом (GigaCode)
