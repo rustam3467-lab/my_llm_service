@@ -1,0 +1,16 @@
+app:
+  host: "127.0.0.1"
+  port: 5000
+  max_message_length: 1000
+
+llm:
+  model: "yandexgpt-lite"
+  system_prompt: "Ты — полезный ассистент. Отвечай кратко и по делу."
+  temperature: 0.3
+  timeout_seconds: 10
+  max_retries: 3
+  base_delay_seconds: 1.0
+  fallback_message: "Сервис временно недоступен, попробуйте позже."
+
+cache:
+  ttl_seconds: 600
